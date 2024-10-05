@@ -1,0 +1,45 @@
+# Default configuration for Whisper German fine-tuning
+
+model:
+  name: "openai/whisper-small"
+  max_audio_length: 30  # seconds
+  sample_rate: 16000
+
+training:
+  batch_size: 8
+  learning_rate: 1e-4
+  num_epochs: 3
+  warmup_steps: 500
+  gradient_accumulation_steps: 2
+  fp16: true
+  logging_steps: 100
+  eval_steps: 500
+  save_steps: 500
+
+lora:
+  enabled: true
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+
+augmentation:
+  enabled: true
+  factor: 3  # Number of augmented copies per original
+  techniques:
+    - speed_perturbation
+    - pitch_shift
+    - noise_injection
+    - room_simulation
+
+paths:
+  data_dir: "./data"
+  output_dir: "./models"
+  log_dir: "./logs"
+
+# Weights & Biases (optional)
+wandb:
+  enabled: false
+  project: "whisper-german-finetuning"

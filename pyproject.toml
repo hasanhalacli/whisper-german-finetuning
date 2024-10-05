@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-german-finetuning"
+version = "0.1.0"
+description = "Fine-tune Whisper for German speech recognition using LoRA"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Hasan Halacli", email = "hasan@halacli.com"}
+]
+keywords = ["whisper", "speech-recognition", "german", "fine-tuning", "lora", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchaudio>=2.0.0",
+    "transformers>=4.36.0",
+    "datasets>=2.14.0",
+    "peft>=0.7.0",
+    "accelerate>=0.25.0",
+    "evaluate>=0.4.0",
+    "jiwer>=3.0.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "audiomentations>=0.33.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.5.0",
+    "ruff>=0.1.0",
+]
+notebook = [
+    "jupyter>=1.0.0",
+    "ipywidgets>=8.1.0",
+    "matplotlib>=3.7.0",
+]
+tracking = [
+    "wandb>=0.16.0",
+    "tensorboard>=2.14.0",
+]
+all = [
+    "whisper-german-finetuning[dev,notebook,tracking]",
+]
+
+[project.urls]
+Homepage = "https://github.com/hasanhalacli/whisper-german-finetuning"
+Repository = "https://github.com/hasanhalacli/whisper-german-finetuning"
+Issues = "https://github.com/hasanhalacli/whisper-german-finetuning/issues"
+
+[project.scripts]
+prepare-data = "src.data.prepare:main"
+augment-audio = "src.data.augment:main"
+train-whisper = "src.training.train:main"
+evaluate-whisper = "src.evaluation.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "D", "UP"]
+ignore = ["D100", "D104"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=src --cov-report=term-missing"
