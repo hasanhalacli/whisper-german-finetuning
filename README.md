@@ -146,6 +146,10 @@ This reduces trainable parameters from ~244M to ~2M while maintaining performanc
 
 MIT License - see [LICENSE](LICENSE) for details.
 
+## Author
+
+**Hasan Halacli** - [Website](https://www.halacli.com/) · [GitHub](https://github.com/hasanhalacli)
+
 ## Acknowledgments
 
 - [OpenAI Whisper](https://github.com/openai/whisper)
