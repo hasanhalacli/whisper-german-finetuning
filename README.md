@@ -148,7 +148,11 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ## Author
 
-**Hasan Halacli** - [Website](https://www.halacli.com/) · [GitHub](https://github.com/hasanhalacli)
+**Hasan Halacli** — AI Solution Architect & Technical Lead
+
+[Portfolio](https://www.halacli.com/) · [Blog](https://www.halacli.com/blog.html) · [LinkedIn](https://www.linkedin.com/in/hasan-h-326b5a171/) · [GitHub](https://github.com/hasanhalacli)
+
+> 📖 Production case study: [**Fine-Tuning Whisper for German — ~40% Fewer Errors**](https://www.halacli.com/case-asr-whisper.html)
 
 ## Acknowledgments
 
